@@ -152,7 +152,8 @@ const FORM_CONFIG = {
     index = i;
     dots.forEach((d, n) => d.setAttribute("aria-selected", String(n === i)));
   };
-  const start = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => { if (!paused && !document.hidden) go(index + 1); }, 7000); };
+  // Manual only: slides change with the arrows, dots, keys or a swipe (no autoplay).
+  const start = () => {};
 
   track.addEventListener("scroll", () => window.requestAnimationFrame(mark), { passive: true });
   dots.forEach(d => d.addEventListener("click", () => { go(Number(d.dataset.i)); start(); }));
